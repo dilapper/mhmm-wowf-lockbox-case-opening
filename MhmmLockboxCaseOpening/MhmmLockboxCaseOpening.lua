@@ -1,4 +1,4 @@
-local ADDON = "LockboxCaseOpening"
+local ADDON = "MhmmLockboxCaseOpening"
 
 -- Lockbox names (English client).
 local BOXES = {
@@ -229,7 +229,7 @@ end
 
 -- Tell the guild about a blue-or-better find. Test runs have no link, so they stay quiet.
 local function Announce(quality, link)
-    if link and quality >= 3 and LockboxCaseOpeningDB.announce and IsInGuild() then
+    if link and quality >= 3 and MhmmLockboxCaseOpeningDB.announce and IsInGuild() then
         local text = ("%s just found %s in a lock box!"):format(UnitName("player"), link)
         local ok, err = pcall(C_ChatInfo and C_ChatInfo.SendChatMessage or SendChatMessage, text, "GUILD")
         if not ok then print("|cffff4040Mhmm Lockbox Case Opening:|r guild message failed: " .. tostring(err)) end
@@ -254,7 +254,7 @@ local function Finish()
 end
 
 local function Play(icon, quality, label, boxName, skipIntro, link, force)
-    if playing or not (force or LockboxCaseOpeningDB.enabled) then
+    if playing or not (force or MhmmLockboxCaseOpeningDB.enabled) then
         Announce(quality, link) -- nothing to wait for, so announce straight away
         return
     end
@@ -448,25 +448,25 @@ local function CreateOptionsPanel()
     title:SetPoint("TOPLEFT", 16, -16)
     title:SetText(PANEL_NAME)
 
-    local enable = CreateFrame("CheckButton", "LockboxCaseOpeningEnableCheck", panel, "UICheckButtonTemplate")
+    local enable = CreateFrame("CheckButton", "MhmmLockboxCaseOpeningEnableCheck", panel, "UICheckButtonTemplate")
     enable:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, -48)
     _G[enable:GetName() .. "Text"]:SetText("Play the case opening animation")
-    enable:SetScript("OnClick", function(self) LockboxCaseOpeningDB.enabled = self:GetChecked() and true or false end)
+    enable:SetScript("OnClick", function(self) MhmmLockboxCaseOpeningDB.enabled = self:GetChecked() and true or false end)
 
-    local announce = CreateFrame("CheckButton", "LockboxCaseOpeningAnnounceCheck", panel, "UICheckButtonTemplate")
+    local announce = CreateFrame("CheckButton", "MhmmLockboxCaseOpeningAnnounceCheck", panel, "UICheckButtonTemplate")
     announce:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, -80)
     _G[announce:GetName() .. "Text"]:SetText("Tell guild chat when a lockbox gives a blue or better item")
-    announce:SetScript("OnClick", function(self) LockboxCaseOpeningDB.announce = self:GetChecked() and true or false end)
+    announce:SetScript("OnClick", function(self) MhmmLockboxCaseOpeningDB.announce = self:GetChecked() and true or false end)
 
     local test = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
     test:SetSize(160, 24)
     test:SetText("Play full animation")
     test:SetPoint("TOPLEFT", panel, "TOPLEFT", 20, -120)
-    test:SetScript("OnClick", function() SlashCmdList.LOCKBOXCASE("test") end)
+    test:SetScript("OnClick", function() SlashCmdList.MHMMLOCKBOXCASEOPENING("test") end)
 
     function optionsRefresh()
-        enable:SetChecked(LockboxCaseOpeningDB.enabled)
-        announce:SetChecked(LockboxCaseOpeningDB.announce)
+        enable:SetChecked(MhmmLockboxCaseOpeningDB.enabled)
+        announce:SetChecked(MhmmLockboxCaseOpeningDB.announce)
     end
     panel:SetScript("OnShow", optionsRefresh)
 
@@ -486,7 +486,7 @@ local function OpenOptions()
         InterfaceOptionsFrame_OpenToCategory(optionsCategory)
         InterfaceOptionsFrame_OpenToCategory(optionsCategory) -- first call can miss
     else
-        print("open Esc > Options > AddOns > " .. PANEL_NAME)
+        print("|cff00ff00Mhmm Lockbox Case Opening:|r " .. "open Esc > Options > AddOns > " .. PANEL_NAME)
     end
 end
 
@@ -496,17 +496,17 @@ f:RegisterEvent("LOOT_READY")
 f:RegisterEvent("LOOT_OPENED")
 f:SetScript("OnEvent", function(_, event, arg)
     if event == "ADDON_LOADED" and arg == ADDON then
-        LockboxCaseOpeningDB = LockboxCaseOpeningDB or {}
-        if LockboxCaseOpeningDB.enabled == nil then LockboxCaseOpeningDB.enabled = true end
-        if LockboxCaseOpeningDB.announce == nil then LockboxCaseOpeningDB.announce = true end
+        MhmmLockboxCaseOpeningDB = MhmmLockboxCaseOpeningDB or {}
+        if MhmmLockboxCaseOpeningDB.enabled == nil then MhmmLockboxCaseOpeningDB.enabled = true end
+        if MhmmLockboxCaseOpeningDB.announce == nil then MhmmLockboxCaseOpeningDB.announce = true end
         CreateOptionsPanel()
     elseif event == "LOOT_READY" or event == "LOOT_OPENED" then
         TryPlay(event)
     end
 end)
 
-SLASH_LOCKBOXCASE1 = "/lockcase"
-SlashCmdList.LOCKBOXCASE = function(msg)
+SLASH_MHMMLOCKBOXCASEOPENING1 = "/mhmmlockcase"
+SlashCmdList.MHMMLOCKBOXCASEOPENING = function(msg)
     msg = (msg or ""):lower()
     if msg == "test" then
         Play("Interface\\Icons\\INV_Sword_27", 3, "Test Item", "Strong Iron Lockbox", nil, nil, true)
@@ -516,8 +516,8 @@ SlashCmdList.LOCKBOXCASE = function(msg)
         OpenOptions()
     elseif msg:match("^findsound") then
         local pat = msg:match("^findsound%s+(.+)")
-        if not pat then print("/lockcase findsound <text> - search the game's SOUNDKIT names") return end
-        if not SOUNDKIT then print("no SOUNDKIT table on this client") return end
+        if not pat then print("|cff00ff00Mhmm Lockbox Case Opening:|r /mhmmlockcase findsound <text> - search the game's SOUNDKIT names") return end
+        if not SOUNDKIT then print("|cff00ff00Mhmm Lockbox Case Opening:|r no SOUNDKIT table on this client") return end
         local names = {}
         for k, v in pairs(SOUNDKIT) do
             if tostring(k):lower():find(pat, 1, true) then names[#names + 1] = tostring(k) .. "=" .. tostring(v) end
@@ -527,18 +527,18 @@ SlashCmdList.LOCKBOXCASE = function(msg)
         for i = 1, math.min(#names, 25) do print("  " .. names[i]) end
     elseif msg:match("^sound") then
         local key = msg:match("^sound%s+(%S+)")
-        if not key then print("/lockcase sound <NAME or id> - audition a sound") return end
+        if not key then print("|cff00ff00Mhmm Lockbox Case Opening:|r /mhmmlockcase sound <NAME or id> - audition a sound") return end
         Snd(tonumber(key) or key:upper())
     elseif msg == "debug" then
-        if not overlay then print("not built yet - run /lockcase test first") return end
+        if not overlay then print("|cff00ff00Mhmm Lockbox Case Opening:|r not built yet - run /mhmmlockcase test first") return end
         local t1, tw = tiles[1], tiles[WIN_INDEX]
         print(("overlay shown=%s view shown=%s visible=%s effAlpha=%.2f size=%.0fx%.0f"):format(tostring(overlay:IsShown()), tostring(view:IsShown()), tostring(view:IsVisible()), view:GetEffectiveAlpha(), view:GetWidth(), view:GetHeight()))
         print(("strip left=%s width=%s tile1 left=%s visible=%s tile1 icon=%s"):format(tostring(strip:GetLeft()), tostring(strip:GetWidth()), tostring(t1:GetLeft()), tostring(t1:IsVisible()), tostring(t1.icon:GetTexture())))
         print(("winner tile left=%s icon=%s UIParent=%.0fx%.0f"):format(tostring(tw:GetLeft()), tostring(tw.icon:GetTexture()), UIParent:GetWidth(), UIParent:GetHeight()))
     elseif msg == "on" or msg == "off" then
-        LockboxCaseOpeningDB.enabled = (msg == "on")
+        MhmmLockboxCaseOpeningDB.enabled = (msg == "on")
         print("|cff00ff00Mhmm Lockbox Case Opening|r " .. msg)
     else
-        print("/lockcase options | test | spin | debug | findsound <text> | sound <name> | on | off")
+        print("|cff00ff00Mhmm Lockbox Case Opening:|r /mhmmlockcase options | test | spin | debug | findsound <text> | sound <name> | on | off")
     end
 end

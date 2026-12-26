@@ -12,31 +12,31 @@ Works for: Ornate Bronze, Heavy Bronze, Iron, Strong Iron, Steel, Reinforced Ste
 
 ## Install
 
-Copy the `LockboxCaseOpening` folder into your `Interface/AddOns` directory.
+Copy the `MhmmLockboxCaseOpening` folder into your `Interface/AddOns` directory.
 
 ## Options
 
-Open Esc > Options > AddOns > Mhmm Lockbox Case Opening, or use `/lockcase options`. You can turn the animation off, turn the guild announcement off, and play a full test animation.
+Open Esc > Options > AddOns > Mhmm Lockbox Case Opening, or use `/mhmmlockcase options`. You can turn the animation off, turn the guild announcement off, and play a full test animation.
 
 ## Commands
 
 | Command | Effect |
 | --- | --- |
-| `/lockcase options` | Open the options panel |
-| `/lockcase test` | Play the full animation (never announces to guild) |
-| `/lockcase spin` | Play just the spinner, skipping the chest intro |
-| `/lockcase on` / `off` | Turn the animation on or off |
-| `/lockcase findsound <text>` | List game sound names containing the text |
-| `/lockcase sound <NAME or id>` | Play a sound |
-| `/lockcase debug` | Print what the addon sees (for bug reports) |
+| `/mhmmlockcase options` | Open the options panel |
+| `/mhmmlockcase test` | Play the full animation (never announces to guild) |
+| `/mhmmlockcase spin` | Play just the spinner, skipping the chest intro |
+| `/mhmmlockcase on` / `off` | Turn the animation on or off |
+| `/mhmmlockcase findsound <text>` | List game sound names containing the text |
+| `/mhmmlockcase sound <NAME or id>` | Play a sound |
+| `/mhmmlockcase debug` | Print what the addon sees (for bug reports) |
 
 ## Art
 
 The chest and the spinner cut-out are generated, not hand-drawn. To regenerate them (PowerShell 7):
 
 ```
-pwsh tools/make_case_art.ps1 LockboxCaseOpening
-pwsh tools/make_circle_hole.ps1 LockboxCaseOpening
+pwsh tools/make_case_art.ps1 MhmmLockboxCaseOpening
+pwsh tools/make_circle_hole.ps1 MhmmLockboxCaseOpening
 ```
 
 `make_case_art.ps1` ray-casts a small 3D chest into `case_wood.tga` (full colour) and `case_metal.tga` (greyscale, tinted per box in-game).
