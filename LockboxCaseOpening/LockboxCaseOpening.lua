@@ -232,7 +232,7 @@ local function Announce(quality, link)
     if link and quality >= 3 and LockboxCaseOpeningDB.announce and IsInGuild() then
         local text = ("%s just found %s in a lock box!"):format(UnitName("player"), link)
         local ok, err = pcall(C_ChatInfo and C_ChatInfo.SendChatMessage or SendChatMessage, text, "GUILD")
-        if not ok then print("|cffff4040LockboxCaseOpening:|r guild message failed: " .. tostring(err)) end
+        if not ok then print("|cffff4040Mhmm Lockbox Case Opening:|r guild message failed: " .. tostring(err)) end
     end
 end
 
@@ -378,7 +378,7 @@ local function Play(icon, quality, label, boxName, skipIntro, link, force)
     overlay:SetScript("OnUpdate", function(_, dt)
         local ok, err = pcall(Step, dt)
         if not ok then
-            print("|cffff4040LockboxCaseOpening error:|r " .. tostring(err))
+            print("|cffff4040Mhmm Lockbox Case Opening error:|r " .. tostring(err))
             Finish()
         end
     end)
@@ -431,12 +431,12 @@ local function TryPlay(event)
         Play(best.icon, best.quality, best.label, pendingBox, nil, best.link)
     elseif event == "LOOT_OPENED" then
         pendingUntil = 0
-        print("|cffff8000LockboxCaseOpening:|r opened a lockbox but found no loot to show.")
+        print("|cffff8000Mhmm Lockbox Case Opening:|r opened a lockbox but found no loot to show.")
     end
 end
 
 -- Options panel -------------------------------------------------------
-local PANEL_NAME = "LockboxCaseOpening"
+local PANEL_NAME = "Mhmm Lockbox Case Opening"
 local optionsCategory
 local optionsRefresh = function() end
 
@@ -537,7 +537,7 @@ SlashCmdList.LOCKBOXCASE = function(msg)
         print(("winner tile left=%s icon=%s UIParent=%.0fx%.0f"):format(tostring(tw:GetLeft()), tostring(tw.icon:GetTexture()), UIParent:GetWidth(), UIParent:GetHeight()))
     elseif msg == "on" or msg == "off" then
         LockboxCaseOpeningDB.enabled = (msg == "on")
-        print("|cff00ff00LockboxCaseOpening|r " .. msg)
+        print("|cff00ff00Mhmm Lockbox Case Opening|r " .. msg)
     else
         print("/lockcase options | test | spin | debug | findsound <text> | sound <name> | on | off")
     end
