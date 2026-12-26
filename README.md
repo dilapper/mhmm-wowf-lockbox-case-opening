@@ -1,3 +1,5 @@
+<img src="icon.png" alt="Mhmm Lockbox Case Opening icon" width="128">
+
 # Mhmm Lockbox Case Opening
 
 Turns opening a lockbox into a CS-style case opening.
