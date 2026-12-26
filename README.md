@@ -1,6 +1,6 @@
-# LockboxCaseOpening
+# Mhmm Lockbox Case Opening
 
-A World of Warcraft addon that turns opening a lockbox into a CS-style case opening.
+Turns opening a lockbox into a CS-style case opening.
 
 When you open a lockbox, a chest drops onto the screen, then a strip of items spins past a marker and settles on the best item inside. The rest of the screen dims, leaving a circular window around the spinner.
 
@@ -16,7 +16,7 @@ Copy the `LockboxCaseOpening` folder into your `Interface/AddOns` directory.
 
 ## Options
 
-Open Esc > Options > AddOns > LockboxCaseOpening, or use `/lockcase options`. You can turn the animation off, turn the guild announcement off, and play a full test animation.
+Open Esc > Options > AddOns > Mhmm Lockbox Case Opening, or use `/lockcase options`. You can turn the animation off, turn the guild announcement off, and play a full test animation.
 
 ## Commands
 
@@ -40,3 +40,5 @@ pwsh tools/make_circle_hole.ps1 LockboxCaseOpening
 ```
 
 `make_case_art.ps1` ray-casts a small 3D chest into `case_wood.tga` (full colour) and `case_metal.tga` (greyscale, tinted per box in-game).
+
+A WoW Forever Addon created by and for the Mhmm Guild, developed using AI. These Addons are simple, lightweight and QOL.

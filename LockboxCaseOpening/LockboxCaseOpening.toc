@@ -1,6 +1,6 @@
 ## Interface: 16001
-## Title: LockboxCaseOpening
-## Notes: Opens lockboxes with a CS:GO-style case opening animation.
+## Title: Mhmm Lockbox Case Opening
+## Notes: Opens lockboxes with a CS:GO-style case opening animation. A WoW Forever Addon created by and for the Mhmm Guild, developed using AI. These Addons are simple, lightweight and QOL.
 ## Author: dilapper
 ## Version: 1.0.1
 ## SavedVariables: LockboxCaseOpeningDB
